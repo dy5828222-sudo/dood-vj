@@ -380,8 +380,8 @@ export function videoCard(v) {
   const metaLeft = views || size || "";
 
   return `<article class="video-card">
-  <a class="thumb-wrapper" href="${href}">
-    <img src="${thumb}"${srcset ? ` srcset="${srcset}" sizes="${sizes}"` : ""} alt="${title}" width="320" height="180" loading="lazy" decoding="async" onerror="${escapeHtml(onErr)}">
+  <a class="thumb-wrapper" href="${href}" title="${title}" aria-label="Tonton ${title}">
+    <img src="${thumb}"${srcset ? ` srcset="${srcset}" sizes="${sizes}"` : ""} alt="${title}" title="${title}" width="320" height="180" loading="lazy" decoding="async" onerror="${escapeHtml(onErr)}">
     <span class="play-badge" aria-hidden="true"><span class="material-symbols-outlined">play_circle</span></span>
     ${dur ? `<span class="badge-label right"><span class="material-symbols-outlined">schedule</span>${dur}</span>` : ""}
   </a>
@@ -480,11 +480,11 @@ export function detailSection({
   const coverOnErr = `this.onerror=null;this.src='${PLACEHOLDER}';this.removeAttribute('srcset');this.classList.add('is-error')`;
   const srcsetAttr = safeCoverSrcset ? ` srcset="${safeCoverSrcset}" sizes="${coverSizes}"` : "";
   const playCover = safeCover
-    ? `<div class="custom-cover-overlay" id="${playerId}-cover" role="button" tabindex="0" aria-label="Putar video" data-embed="${safeEmbed}" data-player="${playerId}" onclick="playEmbed(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playEmbed(this);}">
-        <img class="custom-cover-img" src="${safeCover}"${srcsetAttr} alt="${safeTitle}" width="640" height="360" fetchpriority="high" decoding="async" onerror="${coverOnErr}">
+    ? `<div class="custom-cover-overlay" id="${playerId}-cover" role="button" tabindex="0" aria-label="Putar ${safeTitle}" title="${safeTitle}" data-embed="${safeEmbed}" data-player="${playerId}" onclick="playEmbed(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playEmbed(this);}">
+        <img class="custom-cover-img" src="${safeCover}"${srcsetAttr} alt="${safeTitle}" title="${safeTitle}" width="640" height="360" fetchpriority="high" decoding="async" onerror="${coverOnErr}">
         <div class="custom-play-center">${PLAY_SVG}</div>
       </div>`
-    : `<div class="custom-cover-overlay" id="${playerId}-cover" role="button" tabindex="0" aria-label="Putar video" data-embed="${safeEmbed}" data-player="${playerId}" onclick="playEmbed(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playEmbed(this);}">
+    : `<div class="custom-cover-overlay" id="${playerId}-cover" role="button" tabindex="0" aria-label="Putar ${safeTitle}" title="${safeTitle}" data-embed="${safeEmbed}" data-player="${playerId}" onclick="playEmbed(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playEmbed(this);}">
         <div class="custom-play-center">${PLAY_SVG}</div>
       </div>`;
 
